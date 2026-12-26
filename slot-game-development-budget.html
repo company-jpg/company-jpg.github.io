@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slot Game Development Budget: What Actually Drives Cost | EJAW Notes</title>
+<meta name="description" content="A practical breakdown of slot game development cost drivers: scope, math, art state matrices, client engineering, RGS integration, certification and maintenance.">
+<link rel="stylesheet" href="styles.css">
+<link rel="canonical" href="https://company-jpg.github.io/slot-game-development-budget.html">
+</head>
+<body>
+<header><a href="index.html">EJAW Notes</a><span>slot &amp; casino game development</span></header>
+<main>
+<h1>Slot Game Development Budget: What Actually Drives Cost</h1>
+<p class="meta">EJAW Notes · 2026-12-26 · ~950 words</p>
+
+<p class="lede">A slot game quote is not a price. It is the sum of a scope, a set of assumptions and a list of things nobody has decided yet. If you want to compare proposals properly, compare the drivers below rather than the totals.</p>
+
+<h2>Start with the release envelope, not the feature list</h2>
+<p>Two games with the same "5-reel, 20-payline" description can differ in cost by a factor of three. The expensive details are usually invisible at pitch stage: how many markets, how many RTP variants, whether the game needs operator-configured free spins, whether it must run on a legacy HTML5 wrapper, and how much of the round state lives in the game server rather than the client.</p>
+<p>Write a one-page release envelope before asking for estimates: target jurisdictions, currencies, languages, device and browser floor, operator platforms, target RTP set, maximum win, and the intended certification labs. This page will eliminate a large share of the variance between bids.</p>
+
+<h2>Math and simulation</h2>
+<p>The math model is not just a spreadsheet. It includes reel strips, paytable evaluation, feature probabilities, volatility tuning and a simulator that can be rerun after every balance change. A single RTP configuration is cheaper. Multiple jurisdictions or RTP variants multiply simulation, documentation and regression work.</p>
+<p>Ask whether the simulator is part of the deliverable. A team that can hand over the model and its assumptions is easier to work with later, and the handover is worth real money in the first year of operation.</p>
+
+<h2>Art and the state matrix</h2>
+<p>Art costs are driven by state count, not by asset count. Every symbol may need idle, spin, land, win and feature states. Wilds and scatters need unique behaviour. A bonus round adds a second set of states, and a cascading or expanding mechanic adds animation and timing that must stay in sync with the client logic.</p>
+<p>The practical cost driver is rework: an art team that starts before the feature list and math are frozen will rebuild sprites and animations. Budget for a short pre-production phase where the math, state matrix and resolution strategy are agreed, and make that phase an explicit line item rather than an invisible margin.</p>
+
+<h2>Client engineering and platform support</h2>
+<p>The client is where integration details become visible to the player. Consider WebGL availability on older devices, asset payload and loading time, orientation changes, and how the game behaves on a dropped connection. If the operator requires a specific SDK or wrapper, get the technical documentation during scoping and estimate against it.</p>
+<p>One expensive item is often described as "just a launch URL". In practice the client needs a session handshake, balance display, currency formatting, audio policy per browser, and a coherent error state. Those are not glamorous features, but they are real engineering days.</p>
+
+<h2>RGS integration and wallet APIs</h2>
+<p>The remote game server connection has its own budget: session creation, bet and win calls, rollback or void, idempotency, timeouts and logging. The cost rises when the operator's wallet API is unusual or when the game holds state the operator expects to own.</p>
+<p>Put the integration annex in the scope before pricing. Ask who owns the sandbox, how conformance is tested, and what happens when a wallet call times out after the outcome has been generated. A clear owner for each failure path is worth more than a low day rate.</p>
+
+<h2>Certification and market readiness</h2>
+<p>Certification cost depends on how many jurisdictions you enter, which test labs are involved, and how many test cycles the game needs. A first submission with a clean test plan is cheaper than three iterations. Budget for a test-ready build, documentation, RNG or outcome evidence if required, and the engineering time to answer lab findings.</p>
+<p>If a vendor has not taken a game through a lab in the target market, their estimate for this line is a guess. Ask for the last submission they handled and who paid for the rework.</p>
+
+<h2>QA, localisation and launch support</h2>
+<p>QA is often under-scoped for the number of combinations a slot release actually has: devices, browsers, languages, currencies, RTP configs, operator skins and network conditions. Localisation can change layout: longer German words, right-to-left languages, different currency formats. Treat these as design inputs, not a final text swap.</p>
+<p>Launch support should be priced explicitly: who monitors the first live days, what the response window is, and whether fixes discovered during the launch window are included.</p>
+
+<h2>Maintenance is part of the real cost</h2>
+<p>After launch, a slot game still needs platform updates, certificate renewals, new market configurations, bug fixes and occasional feature changes. A proposal that stops at "delivered" leaves the operator to price the rest alone. Ask for a maintenance schedule with a named scope and escalation path.</p>
+
+<h2>How to compare quotes</h2>
+<ul>
+<li>Normalise each bid to the same release envelope and list every exclusion.</li>
+<li>Separate one-off build cost from certification, localisation and annual maintenance.</li>
+<li>Check whether math, source code and art sources are handed over.</li>
+<li>Compare assumptions about RTP variants and markets; those are usually the hidden multiplier.</li>
+<li>Ask each vendor which line item they expect to change most after discovery, and why.</li>
+</ul>
+
+<p>The lowest number is rarely the lowest total cost. A team that will still be there for the market variants, the lab findings and the first platform upgrade is usually cheaper than a team that disappears after the first build. If you need a partner for that full path, EJAW's <a href="https://ejaw.net/service/slots-game-development/">slot game development</a> practice covers math, art, client, RGS integration and certification-ready delivery.</p>
+</main>
+<footer>
+<a href="https://ejaw.net/service/slots-game-development/">Slot game development</a>
+<a href="https://ejaw.net/service/casino-game-development/">Casino game development</a>
+<a href="https://ejaw.net/">ejaw.net</a>
+</footer>
+</body>
+</html>
